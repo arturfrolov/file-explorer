@@ -7,6 +7,9 @@ export function FileTreeItem({ name, node }) {
   const [isOpen, setIsOpen] = useState(false);
   const isFolder = node.type === 'folder';
 
+  const ChevronIcon = isOpen ? ChevronDown : ChevronRight;
+  const FolderIcon = isOpen ? FolderOpen : Folder;
+
   return (
 
     <li className={styles.item}>
@@ -17,8 +20,8 @@ export function FileTreeItem({ name, node }) {
           type="button"
           onClick={() => setIsOpen(isOpen => !isOpen)}
         >
-          {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          {isOpen ? <FolderOpen size={20} /> : <Folder size={20} />}
+          <ChevronIcon size={16} />
+          <FolderIcon size={20} />
           {name}
         </button>
 

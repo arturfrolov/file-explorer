@@ -4,22 +4,38 @@ import { FileTree } from './components/FileTree/FileTree.jsx';
 
 function App() {
   const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadData() {
-      const res = await fetch('/data/fs.json');
-      const resData = await res.json();
+      try {
+        const res = await fetch('/data/fs.json');
 
-      setData(resData);
+        if (!res.ok) {
+          throw new Error(`Failed to load data from ${res.status}`);
+        }
+
+        const resData = await res.json();
+
+        setData(resData);
+      } catch (err) {
+        setError(err);
+      }
+
     }
 
     loadData();
   }, []);
 
+  if (error) {
+    return <p>{error.message}</p>;
+  }
+
+
   return (
-    <section>
+    <main>
       {data ? <FileTree nodes={data.root} /> : <p>Loading...</p>}
-    </section>
+    </main>
   );
 }
 
