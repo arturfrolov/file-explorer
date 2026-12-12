@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { FileTree } from './components/FileTree/FileTree.jsx';
 import { useParams } from 'react-router';
+import { FileTree } from './components/FileTree/FileTree.jsx';
+import { Breadcrumbs } from './components/Breadcrumbs/Breadcrumbs.jsx';
 
 function getFolder(nodes, segments) {
   let currentNodes = nodes;
@@ -21,7 +22,6 @@ function App() {
 
   const { '*': path } = useParams();
   const segments = path.split('/').filter(Boolean);
-  console.log(segments);
 
   useEffect(() => {
     async function loadData() {
@@ -60,6 +60,7 @@ function App() {
 
   return (
     <main>
+      <Breadcrumbs segments={segments} />
       <FileTree
         nodes={currentNodes}
         parentPath={segments}
