@@ -1,11 +1,26 @@
 import { FileTree } from '../FileTree/FileTree.jsx';
+import { useState } from 'react';
 
 export function FileTreeItem({ name, node }) {
-  return (
-    <li className="file-tree-item">
-      {name} — {node.type}
+  const [isOpen, setIsOpen] = useState(false);
+  const isFolder = node.type === 'folder';
 
-      {node.type === 'folder' && (
+  return (
+
+    <li className="file-tree-item">
+
+      {isFolder ? (
+        <button onClick={() => setIsOpen(isOpen => !isOpen)}>
+          {name} — {node.type}
+        </button>
+
+      ) : (
+        <span>
+          {name} — {node.type}
+        </span>
+      )}
+
+      {isFolder && isOpen && (
         <FileTree nodes={node.children} />
       )}
     </li>
