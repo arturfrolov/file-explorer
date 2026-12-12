@@ -1,0 +1,38 @@
+.item {
+  list-style: none;
+  min-width: 0;
+}
+
+.folder, .file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 34px;
+  border-radius: 6px;
+
+  &:hover {
+    background-color: var(--color-hover);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.folder {
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file {
+  padding-left: 36px;
+
+  svg {
+    color: var(--color-muted);
+  }
+}
+
+

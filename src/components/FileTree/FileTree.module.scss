@@ -1,0 +1,9 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  & & {
+    padding-left: 24px;
+  }
+}

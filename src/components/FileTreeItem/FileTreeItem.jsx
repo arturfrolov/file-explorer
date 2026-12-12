@@ -1,5 +1,7 @@
 import { FileTree } from '../FileTree/FileTree.jsx';
 import { useState } from 'react';
+import { Folder, FolderOpen, File, ChevronRight, ChevronDown } from 'lucide-react';
+import styles from './FileTreeItem.module.scss';
 
 export function FileTreeItem({ name, node }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -7,16 +9,23 @@ export function FileTreeItem({ name, node }) {
 
   return (
 
-    <li className="file-tree-item">
+    <li className={styles.item}>
 
       {isFolder ? (
-        <button onClick={() => setIsOpen(isOpen => !isOpen)}>
-          {name} — {node.type}
+        <button
+          className={styles.folder}
+          type="button"
+          onClick={() => setIsOpen(isOpen => !isOpen)}
+        >
+          {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+          {isOpen ? <FolderOpen size={20} /> : <Folder size={20} />}
+          {name}
         </button>
 
       ) : (
-        <span>
-          {name} — {node.type}
+        <span className={styles.file}>
+          <File size={20} />
+          {name}
         </span>
       )}
 
