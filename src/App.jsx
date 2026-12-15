@@ -2,23 +2,12 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { FileTree } from './components/FileTree/FileTree.jsx';
 import { Breadcrumbs } from './components/Breadcrumbs/Breadcrumbs.jsx';
-
-function getFolder(nodes, segments) {
-  let currentNodes = nodes;
-
-  for (const segment of segments) {
-    const node = currentNodes[segment];
-    if (!node || node.type !== 'folder') return null;
-
-    currentNodes = node.children;
-  }
-
-  return currentNodes;
-}
+import getFolder from './utils/getFolder.js';
 
 function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const { '*': path } = useParams();
   const segments = path.split('/').filter(Boolean);
@@ -34,9 +23,15 @@ function App() {
 
         const resData = await res.json();
 
+        if (!resData?.root) {
+          throw new Error('No data available');
+        }
+
         setData(resData);
       } catch (err) {
         setError(err);
+      } finally {
+        setIsLoading(false);
       }
 
     }
@@ -44,29 +39,21 @@ function App() {
     loadData();
   }, []);
 
-  if (error) {
-    return <p>{error.message}</p>;
-  }
+  if (isLoading) return <p>Loading...</p>;
 
-  if (!data) {
-    return <p>Loading...</p>;
-  }
+  if (error) return <p>{error.message}</p>;
 
   const currentNodes = getFolder(data.root, segments);
 
-  if (!currentNodes) {
-    return <p>Folder not found</p>;
-  }
+  if (!currentNodes) return <p>Folder not found</p>;
 
-  return (
-    <main>
-      <Breadcrumbs segments={segments} />
-      <FileTree
-        nodes={currentNodes}
-        parentPath={segments}
-      />
-    </main>
-  );
+  return (<main>
+    <Breadcrumbs segments={segments} />
+    <FileTree
+      nodes={currentNodes}
+      parentPath={segments}
+    />
+  </main>);
 }
 
 export default App;
